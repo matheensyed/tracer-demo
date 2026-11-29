@@ -34,3 +34,12 @@ jobs:
 
       - name: Push image
         run: docker push $ACR_NAME.azurecr.io/tracer-demo:${{ github.sha }}
+
+      - name: Get AKS credentials
+        run: az aks get-credentials --resource-group rg-aks-demo --name aks-demo
+
+      - name: Deploy to AKS
+        run: |
+          sed "s|image: tracer-demo:v1|image: $ACR_NAME.azurecr.io/tracer-demo:${{ github.sha }}|" k8s/deployment.yaml | kubectl apply -f -
+          kubectl apply -f k8s/service.yaml
+          kubectl rollout status deployment/tracer-demo --timeout=120s
