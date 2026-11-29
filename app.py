@@ -9,7 +9,7 @@ VERSION = os.getenv("APP_VERSION", "v1")
 
 @app.get("/")
 def index():
-    return jsonify(message="Hello from tracer-demo", version=VERSION, host=socket.gethostname())
+    return jsonify(message="Hello from tracer-demo via CI/CD", version=VERSION, host=socket.gethostname())
 
 
 @app.get("/health")
