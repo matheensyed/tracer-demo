@@ -28,3 +28,9 @@ jobs:
 
       - name: Log in to the registry
         run: az acr login --name $ACR_NAME
+
+      - name: Build image
+        run: docker build -t $ACR_NAME.azurecr.io/tracer-demo:${{ github.sha }} .
+
+      - name: Push image
+        run: docker push $ACR_NAME.azurecr.io/tracer-demo:${{ github.sha }}
