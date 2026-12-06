@@ -1,0 +1,16 @@
+[
+  {
+    "KubernetesVersion": "1.36",
+    "Location": "westus2",
+    "NetworkPlugin": "azure",
+    "NodePools": [
+      {
+        "Count": 1,
+        "Mode": "System",
+        "OSDiskType": "Managed",
+        "VMSize": "Standard_B2s_v2"
+      }
+    ],
+    "Tier": "Free"
+  }
+]
