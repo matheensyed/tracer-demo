@@ -1,6 +1,7 @@
 import json
 import time
 import requests
+from concurrent.futures import ThreadPoolExecutor
 
 BASE_URL = "http://localhost:8000"
 
@@ -63,7 +64,20 @@ def run_inference(prompt, max_tokens=128):
 
 if __name__ == "__main__":
     check_health()
-    run_inference(
-        prompt="Explain Kubernetes architecture in detail.",
-        max_tokens=256,
-    )
+
+    start = time.perf_counter()
+
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        futures = [
+            executor.submit(
+                run_inference,
+                "Explain Kubernetes architecture in detail.",
+                128
+            )
+            for _ in range(2)
+        ]
+
+        for future in futures:
+            future.result()
+
+    print(f"\nTotal wall time: {time.perf_counter() - start:.3f} sec")
